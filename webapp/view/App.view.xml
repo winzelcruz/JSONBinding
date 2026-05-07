@@ -1,0 +1,114 @@
+<mvc:View controllerName="sapips.training.jsonbinding.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+    <Panel headerText="{i18n>txtDataBindingBasics}" class="sapUiResponsiveMargin" width="auto">
+        <f:SimpleForm id="idForm1"
+			editable="true"
+			layout="ResponsiveGridLayout"
+			title="Address"
+			labelSpanXL="3"
+			labelSpanL="3"
+			labelSpanM="3"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="4"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false" >
+			<f:content>
+				<Label text="{i18n>lblEID}" />
+				<Input value="" enabled="true">
+				</Input>
+				<Label text="{i18n>lblEnabled}" />
+                <CheckBox />
+			</f:content>
+		</f:SimpleForm>
+    </Panel>
+    <Panel headerText="{i18n>txtAddressDetails}" class="sapUiResponsiveMargin" width="auto">
+        <f:SimpleForm id="idForm2"
+			editable="true"
+			layout="ResponsiveGridLayout"
+			title="Address"
+			labelSpanXL="3"
+			labelSpanL="3"
+			labelSpanM="3"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="4"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false" >
+			<f:content>
+				<Label text="{i18n>lblAddress}" />
+				<Text text="" class="sapUiSmallMarginBottom"></Text>
+                <!-- {/Address/Street} {/Address/Zip} {/Address/City} {/Address/Country} -->
+                <Link text="{i18n>txtSendEmail}"></Link>
+                <!-- <Link href="path: '/EID', formatter: '.formatter.formatMail'}">Send email</Link> -->
+				<Label text="{i18n>lblSalesAmount}" class="sapUiSmallMarginBegin" />
+                <Input ></Input>
+                <!-- <Input  class="sapUiSmallMarginBegin" enabled="true" description="CurrencyCode" value="{ parts: [ {path: '/SalesAmount'}, {path: '/CurrencyCode'} ], type: 'sap.ui.model.type.Currency', formatOptions: {showMeasure: false} }"> -->
+				<!-- </Input> -->
+			</f:content>
+		</f:SimpleForm>
+    </Panel>
+    <Panel headerText="{i18n>txtAggregationBinding}" class="sapUiResponsiveMargin" width="auto">
+        <List
+            items="{ProductCollection>/Product}"
+            headerText="{i18n>txtProducts}">
+            <ObjectListItem
+                title="{ProductCollection>ProductName}"
+                type="Active"
+                press=".onListItemPress"
+                number="{
+                    parts:[{path:'ProductCollection>ProductID'},{path:'ProductCollection>UnitPrice'}],
+                    type: 'sap.ui.model.type.Currency',
+                    formatOptions: {showMeasure: false}
+                }"
+                numberUnit="{ProductCollection>UnitsInStock}">
+            </ObjectListItem>
+        </List>
+    </Panel>
+    <Panel headerText="{i18n>txtProductDetails}" class="sapUiResponsiveMargin" width="auto">
+        <f:SimpleForm id="idForm4"
+			editable="true"
+			layout="ResponsiveGridLayout"
+			labelSpanXL="3"
+			labelSpanL="3"
+			labelSpanM="3"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="4"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false" >
+			<f:content>
+                <Label text="{i18n>txtProductId}" />
+				<Input value="{ProductCollection>ProductID}"></Input>
+                <Label text="{i18n>txtProductName}" />
+				<Input value="{ProductCollection>ProductName}"></Input>
+                <Label text="{i18n>txtQuantityPerUnit}" />
+				<Input value="{ProductCollection>QuantityPerUnit}"></Input>
+                <Label text="{i18n>txtUnitPrice}" />
+				<Input value="{ProductCollection>UnitPrice}"></Input>
+                <Label text="{i18n>txtUnitsInStock}" />
+				<Input value="{ProductCollection>UnitsInStock}"></Input>
+                <Label text="{i18n>txtDiscontinued}" />
+				<Input value="{ProductCollection>Discontinued}"></Input>
+			</f:content>
+		</f:SimpleForm>
+    </Panel>
+</mvc:View>

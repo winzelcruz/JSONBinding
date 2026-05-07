@@ -1,0 +1,38 @@
+{
+    "Product":[{
+        "ProductID":"S005",
+        "ProductName":"iPhone 14 128GB",
+        "SupplierID":"Apple",
+        "CategoryID":"iPhone",
+        "QuantityPerUnit":"86",
+        "UnitPrice":"12345",
+        "UnitsInStock":"85",
+        "UnitsOnOrder":"0",
+        "ReorderLevel":"0",
+        "Discontinued":"false"
+    },
+    {
+        "ProductID":"S006",
+        "ProductName":"iPhone 16 Plus 128GB Black",
+        "SupplierID":"Apple",
+        "CategoryID":"iPhone",
+        "QuantityPerUnit":"16",
+        "UnitPrice":"62990",
+        "UnitsInStock":"43",
+        "UnitsOnOrder":"4",
+        "ReorderLevel":"9",
+        "Discontinued":"false"
+    },
+    {
+        "ProductID":"S007",
+        "ProductName":"iPhone 16 Plus 128GB White",
+        "SupplierID":"Apple",
+        "CategoryID":"iPhone",
+        "QuantityPerUnit":"16",
+        "UnitPrice":"62990",
+        "UnitsInStock":"43",
+        "UnitsOnOrder":"4",
+        "ReorderLevel":"9",
+        "Discontinued":"false"
+    }]
+}
